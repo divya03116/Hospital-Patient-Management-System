@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Patient Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-hospital"></i> Hospital Patient Management System</h1>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#" class="nav-link" data-section="patients">Patients</a></li>
+                <li><a href="#" class="nav-link" data-section="appointments">Appointments</a></li>
+                <li><a href="#" class="nav-link" data-section="medical-history">Medical History</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active animate-fadeIn">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card animate-slideUp" style="animation-delay: 0.1s;">
+                        <i class="fas fa-user-injured"></i>
+                        <h3>Total Patients</h3>
+                        <p id="total-patients">0</p>
+                    </div>
+                    <div class="stat-card animate-slideUp" style="animation-delay: 0.2s;">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Appointments Today</h3>
+                        <p id="appointments-today">0</p>
+                    </div>
+                    <div class="stat-card animate-slideUp" style="animation-delay: 0.3s;">
+                        <i class="fas fa-procedures"></i>
+                        <h3>Active Cases</h3>
+                        <p id="active-cases">0</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <div id="appointments-chart" class="chart"></div>
+                    </div>
+                    <div class="chart-container">
+                        <div id="patients-chart" class="chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patients Section -->
+            <section id="patients">
+                <h2>Patient Management</h2>
+                <div class="form-container">
+                    <h3>Add New Patient</h3>
+                    <form id="patient-form">
+                        <div class="form-group">
+                            <label for="patient-id">Patient ID:</label>
+                            <input type="text" id="patient-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-name">Full Name:</label>
+                            <input type="text" id="patient-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-age">Age:</label>
+                            <input type="number" id="patient-age" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-gender">Gender:</label>
+                            <select id="patient-gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-contact">Contact Number:</label>
+                            <input type="tel" id="patient-contact" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patient-address">Address:</label>
+                            <textarea id="patient-address" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Add Patient</button>
+                    </form>
+                </div>
+
+                <div class="list-container">
+                    <h3>Patient List</h3>
+                    <input type="text" id="patient-search" placeholder="Search patients...">
+                    <table id="patient-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patient-list">
+                            <!-- Patient data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Appointments Section -->
+            <section id="appointments">
+                <h2>Appointment Queue</h2>
+                <div class="form-container">
+                    <h3>Schedule New Appointment</h3>
+                    <form id="appointment-form">
+                        <div class="form-group">
+                            <label for="appointment-patient-id">Patient ID:</label>
+                            <input type="text" id="appointment-patient-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-date">Date:</label>
+                            <input type="date" id="appointment-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-time">Time:</label>
+                            <input type="time" id="appointment-time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-doctor">Doctor:</label>
+                            <select id="appointment-doctor" required>
+                                <option value="">Select Doctor</option>
+                                <option value="Dr. Smith">Dr. Smith</option>
+                                <option value="Dr. Johnson">Dr. Johnson</option>
+                                <option value="Dr. Williams">Dr. Williams</option>
+                                <option value="Dr. Brown">Dr. Brown</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointment-reason">Reason for Visit:</label>
+                            <textarea id="appointment-reason" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Schedule Appointment</button>
+                    </form>
+                </div>
+
+                <div class="list-container">
+                    <h3>Appointment Queue</h3>
+                    <div class="queue-controls">
+                        <button id="next-appointment" class="btn">Next Patient</button>
+                        <button id="view-all-appointments" class="btn">View All</button>
+                    </div>
+                    <div class="current-appointment">
+                        <h4>Current Patient</h4>
+                        <div id="current-appointment-details">
+                            <p>No patient currently being seen</p>
+                        </div>
+                    </div>
+                    <h4>Waiting Queue</h4>
+                    <table id="appointment-table">
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Patient ID</th>
+                                <th>Patient Name</th>
+                                <th>Time</th>
+                                <th>Doctor</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointment-list">
+                            <!-- Appointment data will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Medical History Section -->
+            <section id="medical-history">
+                <h2>Medical History Records</h2>
+                <div class="form-container">
+                    <h3>Add Medical Record</h3>
+                    <form id="medical-record-form">
+                        <div class="form-group">
+                            <label for="record-patient-id">Patient ID:</label>
+                            <input type="text" id="record-patient-id" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-date">Date:</label>
+                            <input type="date" id="record-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-diagnosis">Diagnosis:</label>
+                            <input type="text" id="record-diagnosis" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-treatment">Treatment:</label>
+                            <textarea id="record-treatment" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-medications">Medications:</label>
+                            <textarea id="record-medications" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-notes">Doctor's Notes:</label>
+                            <textarea id="record-notes" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Add Record</button>
+                    </form>
+                </div>
+
+                <div class="list-container">
+                    <h3>Patient History</h3>
+                    <div class="search-container">
+                        <input type="text" id="history-patient-search" placeholder="Enter Patient ID">
+                        <button id="search-history" class="btn">Search</button>
+                    </div>
+                    <div id="patient-history-details">
+                        <p>Enter a patient ID to view medical history</p>
+                    </div>
+                    <div id="medical-records-list">
+                        <!-- Medical records will be inserted here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 Hospital Patient Management System | DSA Group 2025 Formation_SY21</p>
+        </footer>
+    </div>
+
+<!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="linkedList.js"></script>
+    <script src="queue.js"></script>
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize charts when DOM is loaded
+            if (typeof initializeCharts === 'function') {
+                initializeCharts();
+            }
+            
+            // Initialize database connection
+            if (typeof initializeDatabaseConnection === 'function') {
+                initializeDatabaseConnection();
+            }
+        });
+    </script>
+</body>
+</html>
